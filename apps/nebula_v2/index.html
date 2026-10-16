@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nebula v2 · My Village</title>
+<style>
+
+  /* palette lifted straight from the village homepage, so this page
+     reads as one of its buildings rather than a separate site */
+  :root {
+    --sky: #eef4e6;
+    --hill: #b9cf8a;
+    --hill-dark: #9db86a;
+    --card-border: #8a9a5b;
+    --ink: #3a3226;
+    --ink-bg: #fffdf8;
+    --accent: #b5541f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background: var(--sky);
+    color: var(--ink);
+  }
+
+  .back {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 10;
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    background: var(--ink-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    position: relative;
+    padding-top: 3rem;
+  }
+
+  .hero-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3.5rem;
+    text-align: center;
+  }
+
+  .icon-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    background: var(--ink-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .hero h1 { margin: 0 0 0.4rem; }
+  .hero p.tagline { margin: 0 0 1.25rem; opacity: 0.7; }
+  .hero p.byline { margin: 0 0 1.25rem; font-size: 0.85rem; opacity: 0.6; }
+
+  .github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--ink-bg);
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .github-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .hills-divider svg {
+    display: block;
+    width: 100%;
+    height: 70px;
+  }
+  .hills-divider .hill { fill: var(--hill); }
+  .hills-divider .hill.back { fill: var(--hill-dark); opacity: 0.6; }
+
+  /* ---------- content ---------- */
+
+  main {
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    background: var(--hill);
+    margin-top: -2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+  }
+
+  main > * + * { margin-top: 1.5rem; }
+
+  .card {
+    width: 100%;
+    max-width: 700px;
+    background: var(--ink-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .card:first-of-type { margin-top: -3rem; position: relative; }
+
+  .card h2 { margin-top: 0; }
+  .card h3 { margin-bottom: 0.4rem; }
+  .card p { line-height: 1.6; }
+  .card p:last-child { margin-bottom: 0; }
+  .card ul, .card ol { line-height: 1.8; }
+  .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: var(--sky);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+  }
+
+  /* code / terminal style blocks, matching the monospace #output
+     styling used on the other project pages */
+  .code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.85rem;
+    background: var(--sky);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+    margin: 0.75rem 0;
+  }
+
+  .code:last-child { margin-bottom: 0; }
+
+  /* ---------- pipeline stepper ---------- */
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+  }
+
+  .pipeline .step {
+    background: var(--sky);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .pipeline .arrow {
+    opacity: 0.5;
+    font-size: 1rem;
+  }
+
+  /* ---------- image grids ---------- */
+
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  figcaption {
+    font-size: 0.78rem;
+    opacity: 0.7;
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem 1rem 3rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+
+  /* ---------- results tables ---------- */
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--card-border);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--sky); }
+  tr.win td { font-weight: bold; color: var(--accent); }
+
+  .callout {
+    background: var(--sky);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+
+</style>
+</head>
+<body>
+
+<a class="back" href="../../index.html">← Back to Village</a>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="icon-circle">
+      <svg width="40" height="40" viewBox="0 0 36 36" fill="none">
+        <circle cx="15" cy="15" r="10" stroke="var(--accent)" stroke-width="3" fill="none"/>
+        <line x1="22.5" y1="22.5" x2="31" y2="31" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="29" cy="7" r="3" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <h1>Nebula v2</h1>
+    <p class="tagline">Scaling the search engine to ~10,000 Project&nbsp;Gutenberg books with a persistent, partitioned inverted index — and putting BM25 head-to-head against naive TF&#8209;IDF</p>
+    <p class="byline">Daniel Miller — follow-up to <a href="../nebula/index.html" style="color:inherit;">Nebula v1</a></p>
+    <a class="github-btn" href="https://github.com/dmiller-fork/nebula" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      View on GitHub
+    </a>
+  </div>
+
+  <div class="hills-divider">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path class="hill back" d="M0,50 C180,90 340,20 520,50 C700,80 860,20 1000,45 V100 H0 Z"/>
+      <path class="hill" d="M0,65 C200,95 380,55 560,70 C740,85 880,55 1000,65 V100 H0 Z"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+
+  <section class="card">
+    <h2>Where v1 left off</h2>
+    <p>
+      The first version of Nebula built its whole inverted index in memory, from scratch, on every run.
+      That was fine for a few hundred books, but indexing ~1,000 books took anywhere from 5 to 30
+      minutes and the index lived and died with the process. The two "what's next" items at the end of
+      v1 became the two goals of v2:
+    </p>
+    <ol>
+      <li><strong>Scale up.</strong> Make the index persistent so it can grow toward the full
+        ~80,000-book Gutenberg catalog without ever needing to fit in RAM.</li>
+      <li><strong>Rank better.</strong> Implement BM25 and measure it against TF&#8209;IDF and its
+        TF-only / IDF-only ablations on the same precision/recall benchmarks.</li>
+    </ol>
+    <p>
+      Going in, I wrote down three hypotheses: BM25 would improve precision and recall, partitioning
+      would improve query time, and index size would scale linearly with corpus size.
+    </p>
+    <div class="tag-row">
+      <span class="tag">information retrieval</span>
+      <span class="tag">inverted index</span>
+      <span class="tag">hash partitioning</span>
+      <span class="tag">BM25</span>
+      <span class="tag">TF-IDF</span>
+      <span class="tag">tries</span>
+      <span class="tag">Python</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Pipeline</h2>
+    <p>
+      Indexing now happens in <em>waves</em> of ~1,000 books, each one appended to partitions on disk.
+      Queries only ever open the partitions their terms hash to:
+    </p>
+    <div class="pipeline">
+      <span class="step">Batch 1k books</span><span class="arrow">→</span>
+      <span class="step">Hash words → partitions</span><span class="arrow">→</span>
+      <span class="step">Update manifest of files processed</span></div><div class="pipeline">
+      <span class="step">Parse query</span><span class="arrow">→</span>
+      <span class="step">Hash match partitions</span><span class="arrow">→</span>
+      <span class="step">BM25 score</span><span class="arrow">→</span>
+      <span class="step">Heap top-k</span><span class="arrow"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Scaling the hardware first</h2>
+    <p>
+      The first attempt at 10k documents overwhelmed my laptop's hard drive. The Gutenberg corpus is
+      roughly 100&nbsp;GB of plain text at 80k books, so the books themselves moved onto a NAS mounted
+      over a local network, freeing local disk for the index — which is the thing that actually needs to
+      be fast to read.
+    </p>
+    <p>
+      Before going further, I measured how big the index gets as the corpus grows:
+    </p>
+    <div class="img-grid" style="grid-template-columns: minmax(0,460px); justify-content:center;">
+      <figure>
+        <img src="images/scaling_inverted_index_size.png" alt="Scatter plot of inverted index size against number of documents: 48 MB at 30 docs, 1.2 GB at 1000, 2.2 GB at 2000, 10 GB at 10000">
+        <figcaption>30 docs → 48&nbsp;MB · 1k → 1.2&nbsp;GB · 2k → 2.2&nbsp;GB · 10k → 10&nbsp;GB</figcaption>
+      </figure>
+    </div>
+    <p>
+      That hypothesis held up: the index grows linearly, at about <strong>1&nbsp;GB per 1,000
+      books</strong>. That's a clean rule of thumb, and it's also the bad news — the full catalog would
+      be an ~80&nbsp;GB index. Loading that into memory isn't an option, so the index had to be split
+      up and persisted.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>A persistent, partitioned index</h2>
+    <p>
+      A <code>PartitionedInvertedIndex</code> is just a list of ordinary v1-style
+      <code>InvertedIndex</code> objects. Every word is routed to one of them by a small polynomial
+      string hash, so a given word always lands in the same partition, in every wave:
+    </p>
+    <div class="code">def hash_string(s, modulus):
+    mult = 997
+    return functools.reduce(lambda v, c: (v*mult + ord(c)) % modulus, s, 0)
+
+hash_id = hash_string(word, self.num_partitions)
+self.partitions[hash_id].index[word][(doc, line_number)] += 1</div>
+    <p>
+      Each partition is persisted as a flat, append-only TSV file (<code>1of500.tsv</code>,
+      <code>2of500.tsv</code>, …), one posting per line. Appending is what makes waves work: a new batch
+      of books builds small temporary partitions in memory, then each one is appended onto its
+      matching file on disk.
+    </p>
+    <div class="code">word        doc   line   count
+treasure    120   935    1
+treasure    120   3845   1
+voyage      1342  210    2</div>
+    <p>
+      Alongside the partitions sits a <strong>manifest</strong> — one <code>(dataset, book, length)</code>
+      row per indexed book. It's small enough to always live in memory, where it does two separate
+      jobs: it stops a book from being indexed twice if a wave is re-run, and it holds every book's word
+      count, which TF and BM25 both need. Two different purposes in memory, but convenient to persist
+      together. The full index itself is never entirely in memory at any point.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Query time vs. number of partitions</h2>
+    <p>
+      At query time, each query term is hashed to find its partition, and only those files are read.
+      The benchmark: a 10k-book (~10&nbsp;GB) index, the 5-term query
+      <code>treasure voyage adventure pirates swords</code>, run 10 times per configuration, with mean
+      run time to execute the search query against the partitioned index as the benchmark measurement.
+    </p>
+    <h3>First, a slow start</h3>
+    <p>
+      The very first run with 5 partitions took <strong>534 seconds</strong> — almost nine minutes for
+      one query. My first guess was that the manifest was being reloaded every time a partition was
+      read, since I was reusing the full loader. Fixing that changed nothing (536&nbsp;s). The real
+      problem was that loading a partition rebuilt <em>its entire index</em> in memory just to look up
+      a handful of words. A loader that skips irrelevant line fixed the issue:
+    </p>
+    <div class="code">for line in f:
+    word, doc, line_number, count = line.rstrip("\n").split("\t")
+    if word not in query_words:
+        continue
+    index.index[word][(doc, int(line_number))] = int(count)</div>
+    <p>
+      That brought the 5-partition query down to ~142&nbsp;s. Then the real study began:
+    </p>
+    <div class="img-grid" style="grid-template-columns: minmax(0,460px); justify-content:center;">
+      <figure>
+        <img src="images/numpartitions_queryruntime.png" alt="Scatter plot of query runtime against number of partitions, falling from 141 seconds at 5 partitions to 1.6 seconds at 500">
+        <figcaption>Mean of 10 runs, 5-term query over a 10k-book index</figcaption>
+      </figure>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Partitions</th><th>5</th><th>10</th><th>20</th><th>50</th><th>100</th><th>200</th><th>500</th></tr></thead>
+        <tbody><tr><td>Mean query time</td><td>141.3&nbsp;s</td><td>60.2&nbsp;s</td><td>30.3&nbsp;s</td><td>13.4&nbsp;s</td><td>5.3&nbsp;s</td><td>2.9&nbsp;s</td><td>1.6&nbsp;s</td></tr></tbody>
+      </table>
+    </div>
+    <p>
+      I expected a "V": more partitions means smaller files to scan, until the overhead of opening and
+      closing lots of files takes over and query time climbs back up. With a single 5 word query, that behavior never manifested. Query
+      time kept falling roughly in proportion to partition size all the way to 500 partitions, where a
+      5-term query takes about a second and a half — so I stopped there.
+    </p>
+    <p>
+      Even though the graph doesn't show it, but V shape behavoir still exists, but only with long queries. A <code>stem$</code> wildcard can expand into dozens of terms via
+      the trie, and each term can hit a different partition. With enough terms, a query touches most
+      of the files and can take 30+ minutes. The CLI now warns and asks for confirmation when a
+      wildcard expands to more than a certain number of terms; capping query length at the UI is a quick fix that doesn't need more thought at least for now.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>The trie, now with document frequency</h2>
+    <p>
+      I'm hoping to build not just a search engine, but a services that helps with understanding unstructured data. One of the key insights I had during v1 was how important document frequency is when understanding, which search terms are useful and which search terms will pull you into the weeds. Really crafting your search terms to search high value words is a good starting place. In v2 each node in the trie carries a
+      <code>df</code> counter, and a new <code>/trie &lt;stem&gt;</code> command lists every indexed word
+      under a stem along with its count — handy for checking how common a term is before querying it.
+    </p>
+    <div class="code">class TrieNode:
+    __slots__ = ("children", "is_word", "df")</div>
+    <p>
+      At 10k books the trie is large but still fits in memory, so it's pickled to disk and loaded at
+      startup. <code>__slots__</code> drops each node's per-instance <code>__dict__</code>, which adds up
+      across millions of nodes, and it seemed to speed up loading and saving the trie.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>BM25</h2>
+	<p>	
+		During my literature reivew of information retrieval algorithms, I started with what we will call naive TF-IDF. This represents most basic implementation of combining the term frequency metric (TF) of "A Statistical Approach to Mechanized Encoding and Searching of Literary Information" (1957-Luhn) with the weighting by specificy metric now called inverse document frequency metric (IDF) of "A statistical interpretation of term specificity and its application in retrieval" by Karen Spärck Jones (1972-Jones). Naive TF-IDF just calculates the two metrics individually and multiplies them together. For Nebula_v1, that was the calculation.
+	</p>
+	<p>
+		By the 90s, there were many different types of TF-IDF metrics, and what is now called BM25 or Okapi BM25 seems to be the most referenced, so that is what was implemented in Nebula_v2. The three papers that seemed to most clearly explain this algorithm to the world are:
+		<ul>
+			<li><strong><i>"Okapi at TREC"</i></strong> (1993-Robertson). The first BM algorithm/formula called "the F4 formula". Reference explains the full IR system.</li>
+			<li><strong><i>"Simple, proven approaches to text retrieval"</i></strong> (1994-Robertson). The first reference to the formula as BM25, see eq. (2).</li>
+			<li><strong><i>"Okapi at TREC-3"</i></strong> (1995-Robertson). This paper provides a full evolution of the formula from BM1 through BM11 and BM15, and finally, to BM25.</li>
+		</ul> 
+	</p>
+    <p>
+      Naive TF&#8209;IDF has two weaknesses. TF grows without limit, so a book that says "voyage" 400
+      times scores twice as high as one that says it 200 times, even though both are clearly about
+      voyages. And dividing by document length is a blunt way to correct for long books. BM25 changes
+      both pieces:
+    </p>
+    <div class="code">tf  = f·(k+1) / ( f + k·(1 − b + b·doclen/avgdoclen) )      k = 1.2, b = 0.75
+
+idf = log( (N − n + 0.5) / (n + 0.5) + 1 )</div>
+    <ul>
+      <li><strong>Saturation (<code>k</code>):</strong> each extra occurrence of a term is worth less
+        than the last, so one term can't drown out the rest of the query.</li>
+      <li><strong>Length normalization (<code>b</code>):</strong> a book is compared to the
+        <em>average</em> book length, and only partially, instead of dividing raw counts by length.</li>
+      <li><strong>Smoothed IDF:</strong> the <code>+0.5</code> and <code>+1</code> keep the IDF from
+        going negative or blowing up for very common or very rare terms.</li>
+    </ul>
+    <p>
+      The average document length is computed once from the manifest, so BM25 costs about the same as naive
+      TF&#8209;IDF at query time.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Precision &amp; recall: BM25 vs. naive TF&#8209;IDF</h2>
+    <p>
+      For relevance labels I used Gutenberg's own bookshelf metadata instead of tagging books by hand.
+      Any book on the "Adventure" shelf counts as relevant to the adventure query, and any book on
+      "Science Fiction" counts for the sci-fi query. The third query targets a single book:
+      <em>Treasure Island</em> (book #120), but with some bad query terms mixed in to show the benefit of the BM25 calculation. Every query was scored four ways (BM25, TF&#8209;IDF, TF only,
+      IDF only) against the same 9,456-book index, measuring precision and recall in the top 20.
+    </p>
+    <div class="img-grid">
+      <figure>
+        <img src="images/adventure_query_prec_recall.png" alt="Bar chart of precision and recall at 20 for the adventure query: BM25 55%, TF-IDF 60%, TF only 30%, IDF only 20% precision">
+        <figcaption>Adventure: <code>treasure voyage adventure pirates swords</code> (957 relevant)</figcaption>
+      </figure>
+      <figure>
+        <img src="images/prec_recall_scifi.png" alt="Bar chart of precision and recall at 20 for the sci-fi query: BM25 10%, TF-IDF 15%, TF only 25%, IDF only 15% precision">
+        <figcaption>Sci-fi: <code>spaceship future technology alien planet</code> (114 relevant)</figcaption>
+      </figure>
+      <figure>
+        <img src="images/treasureisland_prec_recall.png" alt="Bar chart for the Treasure Island query: BM25 and IDF only reach 100% recall, TF-IDF and TF only reach 0%">
+        <figcaption>Treasure Island: <code>voyage yo-ho-ho travel weapons</code> (1 relevant)</figcaption>
+      </figure>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Precision@20</th><th>Adventure</th><th>Sci-fi</th><th>Treasure Island<br>(found #120?)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>BM25</td><td>55%</td><td>10%</td><td>yes</td></tr>
+          <tr><td>TF&#8209;IDF</td><td>60%</td><td>15%</td><td>no</td></tr>
+          <tr><td>TF only</td><td>30%</td><td>25%</td><td>no</td></tr>
+          <tr><td>IDF only</td><td>20%</td><td>15%</td><td>yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Treasure Island is where BM25 shows its value</h3>
+    <p>
+      The Treasure Island query doesn't name the book. It describes it with three generic words and one
+      very specific one: <code>yo-ho-ho</code>. Naive TF&#8209;IDF and TF-only both miss the book completely,
+      because the top 20 fills up with books that say "voyage" and "travel" over and over, and nothing
+      limits how much that repetition counts. BM25's saturation caps the reward for repeating common
+      words, which lets the rare, high-IDF term decide the ranking, and <em>Treasure Island</em> makes it
+      into the top 20.
+    </p>
+    <p>
+      IDF-only finds it too, for the same reason: it scores almost entirely on rarity. But on the
+      broader adventure query IDF-only falls to 20% precision, while BM25 holds 55%, close to
+      TF&#8209;IDF's 60%.
+    </p>
+    <div class="callout">
+      <strong>BM25 was the only scoring method that found the single relevant book <em>and</em> stayed
+      competitive on a broad topical query.</strong> Every other method did well on one kind of query
+      and badly on the other.
+    </div>
+    <p>
+      The result isn't a clean sweep, though. The sci-fi query was hard for every method, and BM25
+      scored lowest on it at 10%. Words like "future" and "technology" are common across the whole
+      corpus, and only 114 of ~9.5k books are on the sci-fi shelf. Bookshelf labels are also a rough
+      measure of relevance: a book can be about pirates without being shelved as "Adventure." So the
+      honest conclusion is that BM25 is the better general-purpose default, not that it beats
+      TF&#8209;IDF on every query. It's now the scorer the Nebula CLI uses.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>What I took away</h2>
+    <ul>
+      <li><strong>Index size is linear</strong> at ~1&nbsp;GB per 1,000 books, which makes planning
+        storage for bigger corpora straightforward.</li>
+      <li><strong>Profile before you partition.</strong> The single biggest speedup (534&nbsp;s →
+        142&nbsp;s) came from skipping irrelevant lines in a loader, not from the architecture.</li>
+      <li><strong>Partitioning pays off more than I expected:</strong> 141&nbsp;s → 1.6&nbsp;s going from
+        5 to 500 partitions, with no sign yet of the file-I/O turnaround I predicted.</li>
+      <li><strong>BM25's saturation matters</strong> most on "needle" queries, where one rare term
+        should beat a lot of repetition of common ones.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>What's next: testing new data structures and algorihtms</h2>
+	<p> From here, I've implemented what is commonly considered the best algorithms and practices for information retrieval. There are many optimizations available in the literature that deserve exploration. Two that I noticed that could be very helpful are inverted index compression and creating multiple inverted indexes, where the query parser chooses between the inverted indexes when deciding how to execute the query. For the next version, I'm not limiting myself to exploring these research directions, but leaving the option open if they help research goals. For the actual goals, I want to explore a few:</p>
+    <ul>
+		<li>Scaling the corpus to include 20k docs</li>
+		<li>Indexing three word phrases rather than just single words</li>	
+		<li>Increase precision or recall by bundling documents</li>
+    </ul>
+	<p> As the size of the corpus and index grow, the project should be subject to a few constraints. A document bundle cannot increase the size of the corpus by copying documents. This would result in an explosion in the size of the corpus. Additionally, indexing three word phrases will likely 3x the size of the inverted index, and because of the scaling study above, I know that would be about 60GB. Certain phrases that only include stopwords can be eliminated from this index like "is of the". Stopwords can be chosen algorithmically based on DF score (using the trie), rather than a hand-typed list.</p>
+  </section>
+
+</main>
+
+<footer>
+  Corpus sourced from <a href="https://www.gutenberg.org/" target="_blank" rel="noopener" style="color:inherit;">Project Gutenberg</a>
+</footer>
+
+</body>
+</html>

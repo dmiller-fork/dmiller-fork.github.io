@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Libeda · My Village</title>
+<style>
+
+  /* palette lifted straight from the village homepage, so this page
+     reads as one of its buildings rather than a separate site */
+  :root {
+    --sky: #eef4e6;
+    --hill: #b9cf8a;
+    --hill-dark: #9db86a;
+    --card-border: #8a9a5b;
+    --ink: #3a3226;
+    --ink-bg: #fffdf8;
+    --accent: #b5541f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background: var(--sky);
+    color: var(--ink);
+  }
+
+  .back {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 10;
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    background: var(--ink-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    position: relative;
+    padding-top: 3rem;
+  }
+
+  .hero-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3.5rem;
+    text-align: center;
+  }
+
+  .icon-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    background: var(--ink-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .hero h1 { margin: 0 0 0.4rem; }
+  .hero p.tagline { margin: 0 0 0.4rem; opacity: 0.7; }
+  .hero p.byline { margin: 0 0 1.25rem; font-size: 0.85rem; opacity: 0.6; }
+
+  .github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--ink-bg);
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .github-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .hills-divider svg {
+    display: block;
+    width: 100%;
+    height: 70px;
+  }
+  .hills-divider .hill { fill: var(--hill); }
+  .hills-divider .hill.back { fill: var(--hill-dark); opacity: 0.6; }
+
+  /* ---------- content ---------- */
+
+  main {
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    background: var(--hill);
+    margin-top: -2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+  }
+
+  main > * + * { margin-top: 1.5rem; }
+
+  .card {
+    width: 100%;
+    max-width: 700px;
+    background: var(--ink-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .card h2 { margin-top: 0; }
+  .card p { line-height: 1.6; max-width: 80ch; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card a { color: var(--accent); }
+
+  /* the paper gets a wider card than the prose so pages stay readable */
+  .card.paper { max-width: 960px; }
+
+  .paper-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .paper-head h2 { margin: 0; }
+
+  .paper-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .paper-links a {
+    padding: 0.4rem 1rem;
+    background: var(--sky);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: transform 0.15s ease;
+  }
+  .paper-links a:hover { transform: translateY(-2px); }
+
+  .paper iframe {
+    display: block;
+    width: 100%;
+    height: min(900px, 85vh);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--sky);
+  }
+
+  /* leave the Back pill its own row on phones */
+  @media (max-width: 700px) {
+    .hero { padding-top: 4.5rem; }
+    .card { padding: 1.25rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<a class="back" href="../../index.html">← Back to Village</a>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="icon-circle">
+      <svg width="40" height="40" viewBox="0 0 36 36" fill="none">
+        <rect x="5" y="20" width="5" height="11" rx="1" fill="var(--accent)"/>
+        <rect x="12" y="13" width="5" height="18" rx="1" fill="var(--accent)"/>
+        <rect x="19" y="6" width="5" height="25" rx="1" fill="var(--accent)"/>
+        <rect x="26" y="6" width="5" height="25" rx="1" fill="var(--accent)"/>
+      </svg>
+    </div>
+    <h1>Libeda</h1>
+    <p class="tagline">Statistical Analysis of Patent Quality Indicators</p>
+    <p class="byline">Daniel Miller, M.S. Artificial Intelligence, SJSU</p>
+    <a class="github-btn" href="https://github.com/dmiller-fork/libeda" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      View on GitHub
+    </a>
+  </div>
+
+  <div class="hills-divider">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path class="hill back" d="M0,50 C180,90 340,20 520,50 C700,80 860,20 1000,45 V100 H0 Z"/>
+      <path class="hill" d="M0,65 C200,95 380,55 560,70 C740,85 880,55 1000,65 V100 H0 Z"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+  <section class="card">
+    <h2>About the research</h2>
+    <p>
+      How do you objectively measure the quality of a patent examination? This paper starts from about 9.8 million
+      USPTO application records and groups them by how often each examiner allows applications. It then compares
+      issued and abandoned applications on four indicators: days to disposal, number of citations, number of
+      Form 892 (examiner-cited) citations, and number of office actions.
+    </p>
+    <p>
+      The indicators fall into two zones. Among examiners with the highest allowance rates, each indicator drops
+      as the allowance rate rises. Below a certain allowance rate, the trend weakens or disappears. The paper uses
+      the breakpoint between the two zones to estimate how much examination is enough.
+    </p>
+    <p>
+      The analysis code is in <a href="https://github.com/dmiller-fork/libeda" target="_blank" rel="noopener">libeda on GitHub</a>.
+    </p>
+  </section>
+
+  <section class="card paper">
+    <div class="paper-head">
+      <h2>Read the paper</h2>
+      <div class="paper-links">
+        <a href="dmiller_libeda_paper.pdf" target="_blank" rel="noopener">Open in new tab</a>
+        <a href="dmiller_libeda_paper.pdf" download>Download PDF</a>
+      </div>
+    </div>
+    <iframe src="dmiller_libeda_paper.pdf" title="Statistical Analysis of Patent Quality Indicators (PDF)"></iframe>
+  </section>
+</main>
+
+</body>
+</html>
